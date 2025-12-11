@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produkt – Flawless</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            display: flex;
+            justify-content: center;
+            padding: 50px 0;
+        }
+
+        .product-card {
+            background: white;
+            width: 900px;
+            display: flex;
+            gap: 40px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 450px;
+            border-radius: 15px;
+        }
+
+        .info h1 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .price {
+            font-size: 24px;
+            margin: 15px 0 25px 0;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 25px 0;
+        }
+
+        .qty-box button {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #000;
+            background: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .cart-btn {
+            border: 2px solid black;
+            background: white;
+        }
+
+        .buy-btn {
+            background: black;
+            color: white;
+        }
+
+        /* Payment Box */
+        #payment-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fafafa;
+            display: none;
+        }
+
+        .pay-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .pay-option:hover {
+            background: #eee;
+        }
+
+        .swish {
+            width: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="product-card">
+    <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3" class="product-img">
+
+    <div class="info">
+        <h1>Royal Essence</h1>
+        <div class="price">499 kr</div>
+
+        <label>Mängd</label>
+        <div class="qty-box">
+            <button onclick="minus()">−</button>
+            <span id="qty">1</span>
+            <button onclick="plus()">+</button>
+        </div>
+
+        <button class="btn cart-btn">Lägg i varukorg</button>
+        <button class="btn buy-btn" onclick="openPayment()">Köp nu</button>
+
+        <!-- PAYMENT BOX -->
+        <div id="payment-box">
+            <h3>Välj betalningsmetod</h3>
+
+            <div class="pay-option" onclick="openSwish()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Swish_Logo.png" class="swish">
+                <span>Betala med Swish</span>
+            </div>
+
+            <div class="pay-option">
+                <span>PayPal</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function minus() {
+    let q = Number(document.getElementById("qty").textContent);
+    if (q > 1) q--;
+    document.getElementById("qty").textContent = q;
+}
+
+function plus() {
+    let q = Number(document.getElementById("qty").textContent);
+    q++;
+    document.getElementById("qty").textContent = q;
+}
+
+function openPayment() {
+    document.getElementById("payment-box").style.display = "block";
+}
+
+function openSwish() {
+    // Fungerar endast på mobil!
+    window.location.href = "swish://payment?number=0793011515";
+}
+</script>
+
+</body>
+</html>

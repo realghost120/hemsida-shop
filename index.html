@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flawless – Parfymsida</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            text-align: center;
+        }
+
+        header {
+            padding: 20px 0;
+        }
+
+        .logo {
+            width: 450px;
+            max-width: 90%;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .product-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s ease;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .price {
+            color: #444;
+            margin: 6px 0 12px 0;
+        }
+
+        .btn {
+            background: black;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #444;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Loading text */
+        #loading {
+            font-size: 18px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img class="logo" src="https://i.postimg.cc/NGkGMqTy/Chat-GPT-Image-Dec-9-2025-10-11-54-PM.png" alt="Flawless logo">
+</header>
+
+<h2>Våra bästsäljare</h2>
+
+<div id="product-grid" class="product-grid"></div>
+
+<div id="loading">Laddar fler produkter...</div>
+
+<footer>
+    © 2025 Flawless – Alla rättigheter förbehållna.
+</footer>
+
+<script>
+    // --- Lista med produkter att ladda (lägg till så många du vill!) ---
+    const products = [
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1524593119771-e1dfc9dc6b48" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad" },
+        { title: "Under utvecling", price: "0 kr", img: "https://images.unsplash.com/photo-1515272757793-7b42bf43ea4c" }
+    ];
+
+    let loadedCount = 0;      // hur många produkter som visas
+    const loadAmount = 3;     // hur många produkter som laddas per scroll
+
+    function loadProducts() {
+        const container = document.getElementById("product-grid");
+
+        // Ladda nästa grupp produkter
+        const next = products.slice(loadedCount, loadedCount + loadAmount);
+
+        next.forEach(prod => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${prod.img}" alt="${prod.title}">
+                <div class="card-content">
+                    <div class="card-title">${prod.title}</div>
+                    <div class="price">${prod.price}</div>
+                    <a href="produkt.html" class="btn">Köp nu</a>
+                </div>
+            `;
+            container.appendChild(card);
+
+            // Synlig animation
+            setTimeout(() => card.classList.add("visible"), 50);
+        });
+
+        loadedCount += loadAmount;
+
+        // Om alla produkter är laddade – ta bort loading-texten
+        if (loadedCount >= products.length) {
+            document.getElementById("loading").style.display = "none";
+            window.removeEventListener("scroll", handleScroll);
+        }
+    }
+
+    function handleScroll() {
+        // Om användaren når botten av sidan → ladda fler produkter
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+            loadProducts();
+        }
+    }
+
+    // Ladda första 3 direkt
+    loadProducts();
+
+    // Aktivera infinite scroll
+    window.addEventListener("scroll", handleScroll);
+</script>
+
+</body>
+</html>

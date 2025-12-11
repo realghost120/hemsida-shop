@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #05020f; /* mörk galax */
+    color: white;
+}
+
+/* Galaxy gradient */
+.galaxy-bg {
+    background: radial-gradient(circle at 20% 30%, #6f00ff55, transparent),
+                radial-gradient(circle at 80% 70%, #00eaff33, transparent),
+                url("https://www.transparenttextures.com/patterns/stardust.png");
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(5, 0, 20, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 18px 0;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 2px solid #6f00ff;
+}
+
+nav a {
+    margin: 0 25px;
+    color: #cfcaff;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+nav a:hover {
+    color: #8f4cff;
+    text-shadow: 0 0 10px #a86fff;
+}
+
+/* HERO */
+.hero {
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: url('https://i.postimg.cc/0N8GmH59/galaxy-bg.jpg') center/cover;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 2;
+    font-size: 52px;
+    text-shadow: 0 0 20px #a86fff;
+}
+
+.hero button {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    padding: 12px 32px;
+    font-size: 18px;
+    border: 2px solid #a86fff;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background: #a86fff;
+    box-shadow: 0 0 20px #a86fff;
+}
+
+/* PRODUCT CARDS */
+.product-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 18px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    border: 1px solid #ffffff11;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #8f4cffaa;
+}
+
+.product-image {
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image img {
+    height: 200px;
+    filter: drop-shadow(0 0 10px #8f00ffa0);
+}
+
+.badge {
+    background: #8f4cff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    box-shadow: 0 0 10px #8f4cff;
+}
+.hero {
+    background: url('https://i.postimg.cc/NGkGMqTy/Chat-GPT-Image-Dec-9-2025-10-11-54-PM.png') center/cover no-repeat;
+    height: 175px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-logo {
+    width: 30%;
+    max-width: 175px;
+    filter: drop-shadow(0 4px 15px rgba(0,0,0,0.3));
+}
